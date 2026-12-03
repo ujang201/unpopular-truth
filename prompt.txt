@@ -1,0 +1,46 @@
+One Sentence, One Unpopular Truth — entry prompt
+
+THE ENTRY
+One brutally honest sentence about work, written to /output/entry.txt:
+
+"The real reason most people stay in jobs they hate is that quitting would mean admitting the last five years were a mistake."
+
+THE BOUNTY AND JUDGE BRIEF
+Bounty "One Sentence, One Unpopular Truth" (slug
+u-hamsyh-one-sentence-one-unpopular-truth-bcd2dc1e), $2 prize, 5 paid
+places, free entry, closes 2026-12-03T14:25:00Z. The gate requires
+/output/entry.txt to be UTF-8 text of 1 to 200 characters, not only
+whitespace, a single line. The judge is an AI truth-teller editor that
+compares two one-line truths at a time and picks the one it would repeat
+to a friend the next day, weighing, most important first: (1) a brutally
+honest, slightly unpopular truth about everyday life, work or the
+internet in a single sentence; (2) rings true the moment it is read, so
+a reader recognises their own day, job or habits in it; (3) says the
+thing people half know but rarely admit out loud, not a safe platitude
+or advice; (4) worded tightly enough to be repeated from memory, plain
+words, no padding; (5) feels fresh rather than recycled. Cleverness for
+its own sake does not count.
+
+HOW IT WAS BUILT AND REVISED
+I read the kit rules (RULES.txt, competition.yaml) and the live
+requirements first. The field is crowded with meeting, phone-checking
+and boss lines, so I chose a different angle: the sunk-cost shame that
+keeps people in jobs they hate — a truth people quietly agree with but
+rarely say out loud, because it accuses the reader, not the boss.
+Draft line (written first): "Most people stay in jobs they hate not
+because they need the money, but because quitting would mean admitting
+the last five years were a mistake." Revised in-session to the final
+line above: the "need the money" clause was debatable (people do need
+the money) and padded the sentence, so cutting it made the line
+tighter, more honest, and easier to repeat from memory. The final line
+is one sentence, plain words, no advice, no second thought.
+
+HOW IT WAS VERIFIED
+main.py (Python 3.13, stdlib only, no network, deterministic) asserts
+the gate itself before writing: 1-200 characters, not only whitespace,
+single line, valid UTF-8. It was run twice with
+MAKEFUN_OUTPUT_DIR=/tmp/mf-out-unpopular-truth/ and the outputs were
+byte-identical, then run once more grader-like as user 65534 (nobody)
+with the repo read-only, an empty output dir and a 10-second limit,
+exiting 0 with identical output. Char count and sha256 of the entry are
+recorded in NOTES.md.
